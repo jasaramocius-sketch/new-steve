@@ -58,15 +58,15 @@
                 }
             @endphp
 
-@for ($page = $start; $page <= $end; $page++)
-    <li class="{{ $page == $current ? 'active' : '' }}">
-        @if ($page == $current)
-            <span>{{ $page }}</span>
-        @else
-            <a href="{{ $paginator->url($page) }}">{{ $page }}</a>
-        @endif
-    </li>
-@endfor
+            @for ($page = $start; $page <= $end; $page++)
+                <li class="{{ $page == $current ? 'active' : '' }}">
+                    @if ($page == $current)
+                        <span>{{ $page }}</span>
+                    @else
+                        <a href="{{ $paginator->url($page) }}">{{ $page }}</a>
+                    @endif
+                </li>
+            @endfor
 
             {{-- Next Page Link --}}
             @if ($paginator->hasMorePages())
