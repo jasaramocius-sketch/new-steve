@@ -42,21 +42,21 @@
 
             {{-- Pagination Elements --}}
             @php
-    $current = $paginator->currentPage();
-    $last = $paginator->lastPage();
-    $window = 5;
-    $half = floor($window / 2);
+                $current = $paginator->currentPage();
+                $last = $paginator->lastPage();
+                $window = 5;
+                $half = floor($window / 2);
 
-    if ($last <= $window) {
-        $start = 1; $end = $last;
-    } elseif ($current <= $half + 1) {
-        $start = 1; $end = $window;
-    } elseif ($current >= $last - $half) {
-        $start = $last - $window + 1; $end = $last;
-    } else {
-        $start = $current - $half; $end = $current + $half;
-    }
-@endphp
+                if ($last <= $window) {
+                    $start = 1; $end = $last;
+                } elseif ($current <= $half + 1) {
+                    $start = 1; $end = $window;
+                } elseif ($current >= $last - $half) {
+                    $start = $last - $window + 1; $end = $last;
+                } else {
+                    $start = $current - $half; $end = $current + $half;
+                }
+            @endphp
 
 @for ($page = $start; $page <= $end; $page++)
     <li class="{{ $page == $current ? 'active' : '' }}">

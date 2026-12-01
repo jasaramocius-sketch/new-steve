@@ -167,14 +167,14 @@
 
                             <hr>
                             <div class="form-group mb-3">
-                                <div class="d-flex flex-wrap flex-md-row-reverse align-items-center justify-content-between border rounded p-3 bg-light">
-                                    <div>
-                                        <label class="form-label fw-bold m-0">Serve WebP Images on Frontend</label>
-                                        <small class="text-muted d-block">When enabled, browsers that support WebP will automatically receive optimized WebP images instead of JPG/PNG. Uses &lt;picture&gt; tag with fallback for older browsers.</small>
-                                    </div>
+                                <div class="d-flex flex-column flex-wrap border rounded p-3 gap-2 bg-light">
                                     <div class="form-check form-switch">
                                         <input class="form-check-input" type="checkbox" name="webp_frontend" value="1" id="webpFrontendToggle"
                                             {{ ($settings['webp_frontend'] ?? '1') === '1' ? 'checked' : '' }}>
+                                    </div>
+                                    <div>
+                                        <label class="form-label fw-bold m-0">Serve WebP Images on Frontend</label>
+                                        <small class="text-muted d-block">When enabled, browsers that support WebP will automatically receive optimized WebP images instead of JPG/PNG. Uses &lt;picture&gt; tag with fallback for older browsers.</small>
                                     </div>
                                 </div>
                             </div>
